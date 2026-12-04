@@ -1,0 +1,46 @@
+# The lines of a client, as every program takes them: adhoc-relay-client.pl and .ps1, and any program that takes lines - a copy of
+# this file in its tests. One line a case: the line, a tab, what it is -
+# the line whole, with the signs of the keyboard ( 👉 >, 🌐 @ ), the lines of several relays joined by commas -, or `error`.
+#
+# <relay>:<port of meeting>                        the relay - a name or an IPv4 address - and the port of meeting
+# 🌐<read key>👉<keeper>:<its port>[🌐<read key>👉<keeper>:<its port>...]🌐<port of meeting>👉
+#                                                  the address of the relay read at its keepers, in turn; the port of meeting is
+#                                                  of the relay
+#
+# The lines of one server at several relays: comma-separated, each line of either form. No key: a line with a key in front is the
+# line of the server, not of its client. A read key: 16 letters and digits. A relay, a keeper: a name or an IPv4 address, none of
+# : @ = , ! ? > or a space in it. A port: 1…65535. The 👉 at the end may be left out. Spaces around the line, around each line of
+# a list and around each read go. 👉 and 🌐 may be typed as > and @; a 👉 with a colour of skin, and the sign that makes an emoji
+# coloured, are the same.
+router.example.org:41933	router.example.org:41933
+  203.0.113.7:41933  	203.0.113.7:41933
+router.example.org:65535	router.example.org:65535
+router.example.org:41933,vps.example.net:41207	router.example.org:41933,vps.example.net:41207
+router.example.org:41933 , vps.example.net:41207	router.example.org:41933,vps.example.net:41207
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐41933👉	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933>
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐41933	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933>
+@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933>
+🌐Rk8mP2qLx3Vb7NtY👉🏽198.51.100.9:40000🌐41933👉	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933>
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐Hx4nT7wAe2Kq9VsM👉s2.example.org:40001🌐41933👉	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@Hx4nT7wAe2Kq9VsM>s2.example.org:40001@41933>
+🌐 Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000 🌐Hx4nT7wAe2Kq9VsM👉s2.example.org:40000🌐41933👉	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@Hx4nT7wAe2Kq9VsM>s2.example.org:40000@41933>
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐41933👉,vps.example.net:41207	@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@41933>,vps.example.net:41207
+router.example.org	error
+router.example.org:	error
+router.example.org:0	error
+router.example.org:041933	error
+router.example.org:65536	error
+router.example.org:abc	error
+router example.org:41933	error
+[2001:db8::1]:41933	error
+👉router.example.org:41933👉	error
+router.example.org:41933👉	error
+Fx2pL8wNq7Rk3mZa👉router.example.org:40000👉	error
+Tr7kQ2xZp4Lm9sWd🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉	error
+🌐41933👉	error
+🌐Rk8mP2qL👉198.51.100.9:40000🌐41933👉	error
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9🌐41933👉	error
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000👉	error
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐	error
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐70000👉	error
+🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:0🌐41933👉	error
+router.example.org:41933,router.example.org	error
