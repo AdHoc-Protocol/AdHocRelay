@@ -211,7 +211,8 @@ sub point {
         my $port = pop @parts;
         return unless @parts && port_ok($port);
         for (@parts) {
-            my ($key, $keeper, $asks) = /^\s*([A-Za-z0-9]{16})>([^\s:@=,!?>]+):(\d+)\s*\z/ or return;
+            # the line the keeper gave for the relay may stand here as it is, ✏️<write key>👀<read key>👉…: the write key is left out
+            my ($key, $keeper, $asks) = /^\s*(?:![A-Za-z0-9]{16}\?|\?)?([A-Za-z0-9]{16})>([^\s:@=,!?>]+):(\d+)\s*\z/ or return;
             return unless port_ok($asks);
             push @{$p{reads}}, [$key, $keeper, $asks];
         }
@@ -539,6 +540,7 @@ unless ($port) {
 # The line for the client, in a box and in the clipboard, and how its program takes it. Of a relay whose address changes, where
 # to read it, as in the line of this server - no key, and the port of meeting last -: the line stays when the address changes.
 # The address and the port, then, for a program that dials them itself
+my $hinted;
 sub show {
     my $host = $at->[2];
     my $direct = "$host:$port";
@@ -557,6 +559,12 @@ sub show {
         last if $copied;
     }
     say('📋', 'good', 'It is in your clipboard already: just paste it into a message') if $copied;
+    # a relay given by its address may be one whose address changes and is kept by a relay of a fixed address: its owner gave the
+    # address alone. Read there, the line for the client stays the same - the form to give in place of it, said once
+    if (!$p->{reads} && !$hinted++) {
+        say('💡', 'quiet', "Does the address of the relay change, and does it write it to a relay of a fixed address? Then give the relay as <key>🌐<the line of that relay>🌐$p->{port}👉, and the line for the client stays the same as the address changes");
+        say('💡', 'quiet', 'Between the 🌐: the line that relay gave for this one, as it is - ✏️Wk3vB9xQm5Tz2Lpe👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000. Its write key is not kept');
+    }
     # with a token the program of the client dials AdHoc Relay Client, on its own computer: it listens at the port of meeting
     # there, unless told another
     # without a token too, the line of a relay whose address changes: AdHoc Relay Client reads the address

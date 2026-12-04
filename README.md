@@ -470,6 +470,8 @@ How to read a line - each 👉 says where what is before it goes:
   of a [user](#users). **👉**: where it asks - the relay, `address:port`, the port its first one, the port of requests.
 - **🌐 instead of 👉**: the address of the relay is read - between the 🌐 is where: a read key, 👉, S and its port. After the last
   🌐, the first port of the relay. Several S, each between its 🌐, are asked in turn: when the first does not answer, the next.
+  AdHoc Relay Server also takes between the 🌐 the line that S gave for D, as it is - `✏️<write key>👀<read key>👉S:port`: it
+  keeps the read key and where, and leaves out the write key. Given a relay by its address alone, it shows this form once.
 
 ```text
 Fx2pL8wNq7Rk3mZa🌐Rk8mP2qLx3Vb7NtY👉s1.example.org:40000🌐Hx4nT7wAe2Kq9VsM👉s2.example.org:40000🌐40000👉
